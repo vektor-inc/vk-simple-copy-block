@@ -60,6 +60,7 @@ jobs:
               run: npx wp-env start && sudo chmod -R 777 ~/wp-env
             # PHPUnit を実行する tests-cli の WordPress と PHP が matrix と完全に一致するかを、PHPUnit の直前で確かめる
             - name: Check WordPress and PHP Version
+              shell: bash
               run: |
                   expected_wp="${{ matrix.wp-versions }}"
                   expected_php="${{ matrix.php-versions }}"

@@ -38,8 +38,11 @@ The targets do not follow new releases automatically, so that test results are r
 
 ### When CI runs / CI が実行されるとき
 
-CI does not start on its own. It runs on pull requests that have the `run-ci` label, which a person adds manually.
-CI は自動では始まりません。人が手動で `run-ci` ラベルを付けたプルリクエストで実行されます。
+The PHPUnit workflow does not start on its own. It runs on pull requests that have the `run-ci` label, which a person adds manually.
+PHPUnit のワークフローは自動では始まりません。人が手動で `run-ci` ラベルを付けたプルリクエストで実行されます。
+
+`.github/workflows/release.yml` runs its own tests when a version tag is pushed, before deploying to WordPress.org. It uses its own PHP and WordPress versions defined in that file, and it is outside the scope of this section.
+`.github/workflows/release.yml` は、バージョンのタグを push したときに、WordPress.org へ配布する前に独自のテストを行います。PHP と WordPress のバージョンはそのファイルで別に決めており、この節の対象外です。
 
 The versions tested in CI are separate from the minimum WordPress version supported for users (`Requires at least` in `readme.txt`). Changing the CI targets does not change `Requires at least`.
 CI でテストするバージョンは、利用者向けの最低バージョン（`readme.txt` の `Requires at least`）とは別のものです。CI の対象を変えても、`Requires at least` は変えません。
