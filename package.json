@@ -19,7 +19,7 @@
 		"prepare": "husky install"
 	},
 	"devDependencies": {
-		"@wordpress/env": "^10.4.0",
+		"@wordpress/env": "^12.2.0",
 		"@wordpress/scripts": "^28.4.0",
 		"bestzip": "^2.2.5",
 		"classnames": "^2.5.1",
