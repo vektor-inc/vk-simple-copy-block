@@ -20,6 +20,14 @@ import { useSelect } from '@wordpress/data';
  * Internal dependencies
  */
 import './editor.scss';
+import { getInnerBlocksTemplate } from '../utils/inner-blocks-template';
+
+// 新しく置いたときに最初に並べる子ブロック（index.js の registerBlockType() の設定と同じ値を使う）
+// Initial inner blocks (shared with the registerBlockType() settings in index.js)
+export const TEMPLATE = [
+	['vk-simple-copy-block/copy-target'],
+	['vk-simple-copy-block/copy-button-wrap'],
+];
 
 export default function InnerCopyEdit(props) {
 	const { setAttributes, clientId } = props;
@@ -66,16 +74,12 @@ export default function InnerCopyEdit(props) {
 		'vk-simple-copy-block/copy-target',
 		'vk-simple-copy-block/copy-button-wrap',
 	];
-	const TEMPLATE = [
-		['vk-simple-copy-block/copy-target'],
-		['vk-simple-copy-block/copy-button-wrap'],
-	];
 
 	const blockProps = useBlockProps();
 
 	const innerBlocksProps = useInnerBlocksProps(blockProps, {
 		allowedBlocks: ALLOWED_BLOCKS,
-		template: TEMPLATE,
+		template: getInnerBlocksTemplate(TEMPLATE),
 		templateLock: 'all',
 	});
 
