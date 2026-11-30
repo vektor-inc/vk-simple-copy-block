@@ -10,8 +10,9 @@ import { __ } from '@wordpress/i18n';
 import './style.scss';
 import { CopyIcon } from './copy-icon';
 import json from './block.json';
-import edit from './edit';
+import edit, { TEMPLATE } from './edit';
 import save from './save';
+import { getBlockTypeTemplateSettings } from '../utils/inner-blocks-template';
 
 const { name, ...settings } = json;
 
@@ -31,5 +32,6 @@ if (
 		...settings,
 		save,
 		edit,
+		...getBlockTypeTemplateSettings(TEMPLATE),
 	});
 }
