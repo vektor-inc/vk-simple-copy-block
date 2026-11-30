@@ -15,8 +15,14 @@ jobs:
         strategy:
             matrix:
                 php-versions: ['7.4', '8.2', '8.3']
-                wp-versions: ['6.9', '6.8', '6.7']
+                # 直近の安定 3 系列の最新パッチに固定する。更新手順は README.md を参照
+                wp-versions: ['7.1.5', '7.0.9', '6.9.12']
         name: PHP Unit test ${{ matrix.php-versions }} / WP ${{ matrix.wp-versions }} Test
+        # wp-env start は実行のたびに設定を読み直すため、ジョブ全体に置く。
+        # 一部のステップだけに付けると、付けていない wp-env start で .wp-env.json の既定値（最新の WordPress・既定の PHP）に戻る
+        env:
+            WP_ENV_PHP_VERSION: ${{ matrix.php-versions }}
+            WP_ENV_CORE: WordPress/WordPress#${{ matrix.wp-versions }}
         services:
             mysql:
                 image: mysql:5.7
@@ -47,11 +53,28 @@ jobs:
               run: npm install
             - name: Install Composer Packages
               run: composer install
-            - name: Install several WordPress version by wp-env.override.json
-              run: WP_ENV_PHP_VERSION=${{ matrix.php-versions }} WP_ENV_CORE=WordPress/WordPress#${{ matrix.wp-versions }} npm run wp-env start --update
-            - name: Check WordPress Version
-              run: npm run wp-env run cli wp core version
+            - name: Install the matrix WordPress and PHP versions
+              # -- が無いと --update を npm が受け取り、wp-env に渡らない
+              run: npm run wp-env start -- --update
             - name: Start Environment
               run: npx wp-env start && sudo chmod -R 777 ~/wp-env
+            # PHPUnit を実行する tests-cli の WordPress と PHP が matrix と完全に一致するかを、PHPUnit の直前で確かめる
+            - name: Check WordPress and PHP Version
+              shell: bash
+              run: |
+                  expected_wp="${{ matrix.wp-versions }}"
+                  expected_php="${{ matrix.php-versions }}"
+                  actual_wp=$(npx wp-env run tests-cli wp core version | tail -n 1 | tr -d '\r')
+                  actual_php=$(npx wp-env run tests-cli php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;' | tail -n 1 | tr -d '\r')
+                  echo "WordPress: expected ${expected_wp} / actual ${actual_wp}"
+                  echo "PHP: expected ${expected_php} / actual ${actual_php}"
+                  if [ "$actual_wp" != "$expected_wp" ]; then
+                      echo "::error::WordPress version mismatch (expected ${expected_wp}, got ${actual_wp})"
+                      exit 1
+                  fi
+                  if [ "$actual_php" != "$expected_php" ]; then
+                      echo "::error::PHP version mismatch (expected ${expected_php}, got ${actual_php})"
+                      exit 1
+                  fi
             - name: Run PHP Unit Test
               run: npm run phpunit
