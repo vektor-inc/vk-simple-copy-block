@@ -17,18 +17,16 @@ $ npm run watch
 
 ## WordPress versions tested in CI / CI でテストする WordPress のバージョン
 
-The PHPUnit workflow (`.github/workflows/php_unit_test.yml`) tests the latest patch release of each of the three most recent stable WordPress branches, pinned to exact versions. The current targets are `7.1.5`, `7.0.9`, and `6.9.12`, and each is tested with PHP 7.4, 8.2, and 8.3 (9 combinations).
-PHPUnit のワークフロー（`.github/workflows/php_unit_test.yml`）は、直近の安定 3 系列それぞれの最新パッチを、バージョンを固定してテストします。現在の対象は `7.1.5`・`7.0.9`・`6.9.12` で、それぞれを PHP 7.4・8.2・8.3 で実行します（9 通り）。
+The PHPUnit workflow (`.github/workflows/php_unit_test.yml`) tests each of the three most recent stable WordPress branches, specified by branch name (`X.Y`). The current targets are `7.2`, `7.1`, and `7.0`, and each is tested with PHP 7.4, 8.2, and 8.3 (9 combinations). Each branch name points to the first release of that branch (for example, `7.1` is WordPress 7.1.0), not to its latest patch release.
+PHPUnit のワークフロー（`.github/workflows/php_unit_test.yml`）は、直近の安定 3 系列を、系列名（`X.Y`）で指定してテストします。現在の対象は `7.2`・`7.1`・`7.0` で、それぞれを PHP 7.4・8.2・8.3 で実行します（9 通り）。系列名は、その系列の最初のリリース（例: `7.1` は WordPress 7.1.0）を指し、最新のパッチは指しません。
 
 The targets do not follow new releases automatically, so that test results are reproducible. Right before PHPUnit runs, the workflow fails if the WordPress or PHP version of the test environment does not exactly match the pinned value.
 テスト結果を再現できるよう、新しいリリースには自動で追従しません。PHPUnit を実行する直前に、テスト環境の WordPress または PHP のバージョンが固定値と完全に一致しなければ、ワークフローを失敗させます。
 
 ### Updating the targets / 対象の更新
 
-- When a new stable branch (for example, 7.2) is released, replace the targets with the latest patch releases of the three most recent branches.
-  新しい安定系列（例: 7.2）が公開されたら、対象を直近 3 系列の最新パッチに入れ替えます。
-- When a new patch release (for example, 7.1.6) is published for a target branch, update the pinned value for that branch.
-  対象の系列に新しいパッチ（例: 7.1.6）が公開されたら、その系列の固定値を更新します。
+- When a new stable branch (for example, 7.3) is released, replace the targets with the three most recent branches.
+  新しい安定系列（例: 7.3）が公開されたら、対象を直近 3 系列に入れ替えます。
 - Do not include beta or RC releases.
   ベータ版・RC 版は対象にしません。
 - Before updating, confirm that each version exists both in the [official release list](https://wordpress.org/download/releases/) and as a tag of [WordPress/WordPress](https://github.com/WordPress/WordPress/tags).
