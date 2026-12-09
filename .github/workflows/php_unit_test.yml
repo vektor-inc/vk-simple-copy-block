@@ -15,8 +15,8 @@ jobs:
         strategy:
             matrix:
                 php-versions: ['7.4', '8.2', '8.3']
-                # 直近の安定 3 系列の最新パッチに固定する。更新手順は README.md を参照
-                wp-versions: ['7.1.5', '7.0.9', '6.9.12']
+                # 直近の安定 3 系列を、系列名（X.Y）で指定する。更新手順は README.md を参照
+                wp-versions: ['7.2', '7.1', '7.0']
         name: PHP Unit test ${{ matrix.php-versions }} / WP ${{ matrix.wp-versions }} Test
         # wp-env start は実行のたびに設定を読み直すため、ジョブ全体に置く。
         # 一部のステップだけに付けると、付けていない wp-env start で .wp-env.json の既定値（最新の WordPress・既定の PHP）に戻る
